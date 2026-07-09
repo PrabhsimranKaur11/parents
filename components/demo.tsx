@@ -69,6 +69,23 @@ function CameraTracker({
 
 import { Volume2, VolumeX } from "lucide-react"
 
+import { useThree } from "@react-three/fiber"
+import * as THREE from "three"
+
+function ResponsiveCamera() {
+  const { camera, size } = useThree()
+  
+  useEffect(() => {
+    const isMobile = size.width < 768
+    if (camera instanceof THREE.PerspectiveCamera) {
+      camera.fov = isMobile ? 85 : 50
+      camera.updateProjectionMatrix()
+    }
+  }, [size, camera])
+
+  return null
+}
+
 export default function DemoOne() {
   const [visible, setVisible] = useState(false)
   const [maxZoomVisible, setMaxZoomVisible] = useState(false)
@@ -114,20 +131,15 @@ export default function DemoOne() {
         playPromise.then(() => {
           hasStarted = true
           setIsPlaying(true)
-          // Cleanup listeners once it plays
           document.removeEventListener("click", tryPlayAudio)
           document.removeEventListener("wheel", tryPlayAudio)
           document.removeEventListener("touchstart", tryPlayAudio)
-        }).catch(() => {
-          // Blocked by browser until interaction
-        })
+        }).catch(() => {})
       }
     }
 
-    // Try immediately on load
     tryPlayAudio()
 
-    // If blocked, these interactions will forcefully start it
     document.addEventListener("click", tryPlayAudio)
     document.addEventListener("wheel", tryPlayAudio)
     document.addEventListener("touchstart", tryPlayAudio)
@@ -159,13 +171,14 @@ export default function DemoOne() {
       {/* Music Toggle Button */}
       <button 
         onClick={toggleMusic} 
-        className="absolute bottom-8 right-8 z-50 text-white/50 hover:text-white transition-colors cursor-pointer drop-shadow-md"
+        className="absolute bottom-6 right-6 md:bottom-8 md:right-8 z-50 text-white/50 hover:text-white transition-colors cursor-pointer drop-shadow-md"
         aria-label="Toggle Background Music"
       >
         {isPlaying ? <Volume2 size={32} /> : <VolumeX size={32} />}
       </button>
 
       <Canvas camera={{ position: [-10, 1.5, 10], fov: 50 }}>
+        <ResponsiveCamera />
         <ambientLight intensity={0.5} />
         <pointLight position={[10, 10, 10]} intensity={1} />
         <ParticleSphere />
@@ -183,8 +196,8 @@ export default function DemoOne() {
         style={{ opacity: visible ? 1 : 0 }}
       >
         <div 
-          className={`${greatVibes.className} text-white/90 text-center w-full px-4 md:px-12 drop-shadow-[0_0_20px_rgba(255,255,255,0.4)] leading-tight`} 
-          style={{ fontSize: "clamp(4rem, 12vw, 15rem)" }}
+          className={`${greatVibes.className} text-white/90 text-center w-full px-4 drop-shadow-[0_0_20px_rgba(255,255,255,0.4)] leading-tight`} 
+          style={{ fontSize: "clamp(3rem, 12vw, 15rem)" }}
         >
           {displayText}
         </div>
@@ -192,16 +205,16 @@ export default function DemoOne() {
 
       {/* Max Zoom In Birthday Overlay */}
       <div 
-        className="absolute inset-0 pointer-events-none flex flex-col items-center justify-center transition-opacity duration-1000 ease-in-out translate-y-28 md:translate-y-40"
+        className="absolute inset-0 pointer-events-none flex flex-col items-center justify-center transition-opacity duration-1000 ease-in-out translate-y-24 md:translate-y-40 px-2"
         style={{ opacity: maxZoomVisible ? 1 : 0 }}
       >
         <div 
-          className={`${greatVibes.className} text-white text-center px-4 drop-shadow-[0_0_25px_rgba(255,255,255,0.5)] leading-tight`} 
-          style={{ fontSize: "clamp(3rem, 10vw, 8rem)" }}
+          className={`${greatVibes.className} text-white text-center drop-shadow-[0_0_25px_rgba(255,255,255,0.5)] leading-tight`} 
+          style={{ fontSize: "clamp(2.5rem, 12vw, 8rem)" }}
         >
           Happy 22nd Birthday
         </div>
-        <div className="text-white/80 mt-2 text-lg md:text-2xl tracking-[0.3em] uppercase font-light drop-shadow-md text-center px-4">
+        <div className="text-white/80 mt-2 text-[0.65rem] sm:text-sm md:text-2xl tracking-[0.2em] md:tracking-[0.3em] uppercase font-light drop-shadow-md text-center w-full">
           Love you to the moon and back
         </div>
       </div>
