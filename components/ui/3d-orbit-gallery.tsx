@@ -34,7 +34,7 @@ export function ParticleSphere() {
   const groupRef = useRef<THREE.Group>(null)
   const textures = useTexture(GALLERY_IMAGES)
 
-  const IMAGE_COUNT = textures.length
+  const IMAGE_COUNT = textures.length * 2
   const IMAGE_SIZE = 1.5 
 
   useMemo(() => {
@@ -79,6 +79,7 @@ export function ParticleSphere() {
     const images = []
 
     for (let i = 0; i < IMAGE_COUNT; i++) {
+      const imageIndex = i % textures.length
       const angle = (i / IMAGE_COUNT) * Math.PI * 2
       const x = SPHERE_RADIUS * Math.cos(angle)
       const y = 0 
@@ -98,7 +99,7 @@ export function ParticleSphere() {
       images.push({
         position: [x, y, z],
         rotation: [euler.x, euler.y, euler.z],
-        textureIndex: i % textures.length,
+        textureIndex: imageIndex,
         color: new THREE.Color().setHSL(Math.random(), 0.7, 0.6), 
       })
     }

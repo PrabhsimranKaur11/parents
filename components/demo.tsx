@@ -218,7 +218,7 @@ export default function DemoOne() {
           className={`${greatVibes.className} text-white text-center drop-shadow-[0_0_25px_rgba(255,255,255,0.5)] leading-tight`} 
           style={{ fontSize: "clamp(2.5rem, 12vw, 8rem)" }}
         >
-          Happy 22nd Birthday
+          Happy 21st Anniversary
         </div>
         <div className="text-white/80 mt-2 text-[0.65rem] sm:text-sm md:text-2xl tracking-[0.2em] md:tracking-[0.3em] uppercase font-light drop-shadow-md text-center w-full">
           Love you to the moon and back
