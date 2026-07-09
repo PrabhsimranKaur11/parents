@@ -187,7 +187,13 @@ export default function DemoOne() {
           onZoomInNormal={triggerFadeOut} 
           onMaxZoomIn={triggerMaxZoomIn}
         />
-        <OrbitControls enablePan={true} enableZoom={true} enableRotate={true} />
+        <OrbitControls 
+          enablePan={false} 
+          enableZoom={true} 
+          enableRotate={true} 
+          minPolarAngle={Math.PI / 2} 
+          maxPolarAngle={Math.PI / 2} 
+        />
       </Canvas>
 
       {/* Zoom Out Text Overlay */}
